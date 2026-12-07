@@ -902,6 +902,113 @@ section {
   color: #47b2e4;
 }
 
+.services .icon-box h4 {
+  color: #37517e;
+}
+
+.services .sample-test-btn {
+  margin-top: 20px;
+}
+
+/* The global .container sets overflow: hidden, which clips the card
+   shadows flush at the bottom of the Sample Tests section. */
+#sample-tests .container {
+  overflow: visible;
+}
+
+/*--------------------------------------------------------------
+# PDF Viewer
+--------------------------------------------------------------*/
+.pdf-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(55, 81, 126, 0.72);
+  padding: 20px;
+}
+
+.pdf-viewer[hidden] {
+  display: none;
+}
+
+.pdf-viewer-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1000px;
+  height: min(88vh, 900px);
+  background: #fff;
+  border-top: 3px solid #47b2e4;
+  border-bottom: 3px solid #47b2e4;
+  box-shadow: 0 0 24px 0 rgba(0, 0, 0, 0.12);
+}
+
+.pdf-viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid #e8edf5;
+}
+
+.pdf-viewer-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #37517e;
+}
+
+.pdf-viewer-close {
+  border: 0;
+  background: none;
+  color: #37517e;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.pdf-viewer-close:hover {
+  color: #47b2e4;
+}
+
+.pdf-viewer-body {
+  flex: 1;
+  min-height: 0;
+}
+
+.pdf-viewer-body iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.pdf-viewer-footer {
+  padding: 12px 20px;
+  text-align: right;
+  border-top: 1px solid #e8edf5;
+}
+
+.pdf-viewer-footer .js-click {
+  display: inline-block;
+  padding: 8px 16px;
+  text-decoration: none;
+}
+
+@media (max-width: 575px) {
+  .pdf-viewer {
+    padding: 8px;
+  }
+
+  .pdf-viewer-card {
+    height: 92vh;
+  }
+}
+
 /*--------------------------------------------------------------
 # Cta
 --------------------------------------------------------------*/

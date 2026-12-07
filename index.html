@@ -552,7 +552,9 @@
     <!-- ======= Schedule Section ======= -->
     <section id="pricing" class="pricing">
       <div class="container" data-aos="fade-up">
-        <h2>Schedule</h2>
+        <div class="section-title">
+          <h2>Schedule</h2>
+        </div>
         <div class="content-container">
           <div class="slider">
             <div class="slide">
@@ -723,6 +725,60 @@
       </div>
     </section><!-- End Frequently Asked Questions Section -->
 
+    <!-- ======= Sample Tests Section ======= -->
+    <section id="sample-tests" class="services">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-title">
+          <h2>Sample Tests</h2>
+          <p>Want to know what the competition is like? Take a look at some sample questions from each of our rounds.</p>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="zoom-in" data-aos-delay="100">
+            <div class="icon-box">
+              <div class="icon"><i class="bx bx-calculator"></i></div>
+              <h4>6th Grade Sample Questions</h4>
+              <button type="button" class="js-click sample-test-btn" data-pdf="assets/tests/6th%20Grade%20Sample%20Questions.pdf" data-title="6th Grade Sample Questions">View Test</button>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-md-0" data-aos="zoom-in" data-aos-delay="200">
+            <div class="icon-box">
+              <div class="icon"><i class="bx bx-math"></i></div>
+              <h4>7th &amp; 8th Grade Sample Questions</h4>
+              <button type="button" class="js-click sample-test-btn" data-pdf="assets/tests/7th%2C8th%20Grade%20Sample%20Questions.pdf" data-title="7th &amp; 8th Grade Sample Questions">View Test</button>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-lg-0" data-aos="zoom-in" data-aos-delay="300">
+            <div class="icon-box">
+              <div class="icon"><i class="bx bx-group"></i></div>
+              <h4>Team Sample Questions</h4>
+              <button type="button" class="js-click sample-test-btn" data-pdf="assets/tests/Team%20Sample%20Questions.pdf" data-title="Team Sample Questions">View Test</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section><!-- End Sample Tests Section -->
+
+    <!-- PDF Viewer Popup -->
+    <div id="pdf-viewer" class="pdf-viewer" role="dialog" aria-modal="true" aria-labelledby="pdf-viewer-title" hidden>
+      <div class="pdf-viewer-card">
+        <div class="pdf-viewer-header">
+          <h3 id="pdf-viewer-title">Sample Questions</h3>
+          <button type="button" id="pdf-viewer-close" class="pdf-viewer-close" aria-label="Close PDF viewer">&#10006;</button>
+        </div>
+        <div class="pdf-viewer-body">
+          <iframe id="pdf-viewer-frame" title="PDF viewer" src="about:blank"></iframe>
+        </div>
+        <div class="pdf-viewer-footer">
+          <a id="pdf-viewer-newtab" class="js-click" href="#" target="_blank" rel="noopener">Open in new tab</a>
+        </div>
+      </div>
+    </div>
+
     <!-- ======= Contact Section ======= -->
     <section id="contact" class="contact">
       <div class="container" data-aos="fade-up">
@@ -796,6 +852,53 @@
         <button type="button" id="thankyou-close" class="js-click">OK</button>
       </div>
     </div>
+
+<!-- Popup and Overlay -->
+<div id="popup-overlay"></div>
+<div id="popup-container">
+  <button class="close-btn" onclick="closePopup()">✖</button>
+
+  <h2>WWMC 2027 Registration Now Open!</h2>
+
+  <p>
+    Hello everyone! We're excited to announce that after a long wait,
+    <strong>registration for WWMC 2026 is officially open!</strong>
+  </p>
+
+  <p>
+    We encourage returning competitors to participate again, as well as
+    newcomers and anyone interested in mathematics. The competition will take
+    place on <strong>Sunday, January 10th, 2027</strong>.
+  </p>
+
+  <p>
+    Registration costs <strong>$10 per person</strong>.
+  </p>
+
+  <p style="color: #b00020; font-weight: 600;">
+    Important: 6th graders may NOT form teams with 7th or 8th graders.
+  </p>
+
+  <p>
+    You can register using the Google Form linked on our website and pay using
+    one of the listed payment options.
+  </p>
+
+  <p>
+    <a href="https://forms.gle/1oaKnVzVqmVLpMsT9" target="_blank">
+      Click here to register
+    </a>
+  </p>
+
+  <p style="font-size: 14px;">
+    For more information, visit our website or contact us at
+    <strong>support@wwmc.online</strong>.
+  </p>
+
+  <div class="dont-show-container">
+    <button id="dontShowAgainBtn">Don't show again</button>
+  </div>
+</div>
 
 <style> 
   .js-click{
@@ -928,6 +1031,45 @@
       sendButton.textContent = sendButtonLabel;
     }
   });
+</script>
+
+<script>
+  (function () {
+    var pdfViewer = document.getElementById("pdf-viewer");
+    var pdfTitle = document.getElementById("pdf-viewer-title");
+    var pdfFrame = document.getElementById("pdf-viewer-frame");
+    var pdfNewTab = document.getElementById("pdf-viewer-newtab");
+    var pdfClose = document.getElementById("pdf-viewer-close");
+
+    function openPdfViewer(pdf, title) {
+      pdfTitle.textContent = title;
+      pdfFrame.src = pdf;
+      pdfNewTab.href = pdf;
+      pdfViewer.hidden = false;
+      document.body.style.overflow = "hidden";
+      pdfClose.focus();
+    }
+
+    function closePdfViewer() {
+      pdfViewer.hidden = true;
+      pdfFrame.src = "about:blank";
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".sample-test-btn").forEach(function (button) {
+      button.addEventListener("click", function () {
+        openPdfViewer(button.getAttribute("data-pdf"), button.getAttribute("data-title"));
+      });
+    });
+
+    pdfClose.addEventListener("click", closePdfViewer);
+    pdfViewer.addEventListener("click", function (event) {
+      if (event.target === pdfViewer) closePdfViewer();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !pdfViewer.hidden) closePdfViewer();
+    });
+  })();
 </script>
 
   </main><!-- End #main -->
