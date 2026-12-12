@@ -2130,3 +2130,7 @@ tr {
   filter: invert(100%) hue-rotate(180deg) grayscale(0%) contrast(130%) !important;
   transform: scale(1.1);
 }
+
+#clients img[src*="BrainPop_logo.svg"] {
+  scale: 0.5;
+}
