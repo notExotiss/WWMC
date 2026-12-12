@@ -2110,3 +2110,23 @@ tr {
 
 
 }
+
+#clients .row {
+  background-color: #f3f5fa; /* Ensures mix-blend-mode has a gray backdrop inside the AOS layer */
+}
+
+#clients img[src*="live"] {
+  height: 45px !important;
+  width: 90px !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  padding: 0 !important;
+  filter: invert(100%) hue-rotate(180deg) grayscale(100%) contrast(150%) !important;
+  mix-blend-mode: multiply !important;
+  transition: filter 0.4s ease-in-out, transform 0.4s ease-in-out !important;
+}
+
+#clients img[src*="live"]:hover {
+  filter: invert(100%) hue-rotate(180deg) grayscale(0%) contrast(130%) !important;
+  transform: scale(1.1);
+}
